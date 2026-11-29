@@ -180,6 +180,21 @@
             background: #fde68a;
             color: #78350f;
         }
+        .polish-flag-pole {
+            position: absolute;
+            left: 28%;
+            top: 63%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .polish-flag-pole img {
+            width: 52px;
+            height: 68px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 3px 0 rgba(41, 37, 36, 0.85));
+        }
 
         /* --- WSPÓLNY PASEK GÓRNY --- */
         .top-bar {
@@ -948,6 +963,15 @@
                     </div>
 
                     <button class="portal-trigger portal-english" onclick="openSubjectHub('english')">ANGIELSKI</button>
+                    <div class="polish-flag-pole" aria-hidden="true">
+                        <img
+                            src="grafika/flaga_polski.png"
+                            alt=""
+                            data-exts="grafika/flaga_polski.jpg,grafika/flaga_polski.jpeg,grafika/flaga_polski.webp"
+                            onerror="if (this.dataset.exts) { const list = this.dataset.exts.split(','); this.src = list.shift(); this.dataset.exts = list.join(','); } else { this.style.display='none'; }"
+                        >
+                    </div>
+                    <button class="portal-trigger portal-polish" onclick="openSubjectHub('polish')">POLSKI</button>
                     <button class="portal-trigger portal-polish" onclick="openSubjectHub('polish')">
                         <span>🇵🇱</span>
                         <span>POLSKI</span>
