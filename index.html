@@ -134,8 +134,8 @@
             touch-action: manipulation;
             border: 3px solid #292524;
             border-radius: 14px;
-            padding: 12px 20px;
-            font-size: 20px;
+            padding: 11px 18px;
+            font-size: 18px;
             font-weight: 900;
             letter-spacing: 0.6px;
             cursor: pointer;
@@ -148,26 +148,35 @@
             box-shadow: 0 8px 0 #292524;
         }
         .portal-english {
-            left: 20%;
+            left: 15%;
             top: 63%;
             background: #bae6fd;
             color: #0c4a6e;
         }
+        .portal-polish {
+            left: 34%;
+            top: 72%;
+            background: #fecdd3;
+            color: #881337;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
         .portal-nature {
-            left: 48%;
-            top: 60%;
+            left: 51%;
+            top: 58%;
             background: #bbf7d0;
             color: #14532d;
         }
         .portal-history {
-            left: 69%;
-            top: 59%;
+            left: 71%;
+            top: 57%;
             background: #e9d5ff;
             color: #4c1d95;
         }
         .portal-math {
             left: 88%;
-            top: 65%;
+            top: 66%;
             background: #fde68a;
             color: #78350f;
         }
@@ -449,7 +458,7 @@
             touch-action: manipulation;
         }
 
-        /* --- TRYB ANGIELSKI: MEMORY (10 PAR = 20 KART) --- */
+        /* --- TRYB ANGIELSKI: MEMORY --- */
         #memoryHud {
             width: 100%;
             display: flex;
@@ -517,23 +526,23 @@
         #memoryGrid {
             flex: 1;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 9px;
         }
         .mem-card {
-            height: 118px;
+            height: 112px;
             border-radius: 10px;
             border: 3px solid #f59e0b;
             background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
             color: #fef08a;
-            font-size: clamp(15px, 1.5vw, 20px);
+            font-size: clamp(13px, 1.35vw, 18px);
             font-weight: bold;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 8px;
+            padding: 6px;
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
             touch-action: manipulation;
@@ -555,7 +564,7 @@
             letter-spacing: 0.8px;
             padding: 2px 6px;
             border-radius: 5px;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             font-weight: bold;
         }
         .lang-en { background: #dbeafe; color: #1e40af; }
@@ -848,11 +857,11 @@
             #memoryGrid {
                 width: 100%;
                 grid-template-columns: repeat(4, 1fr);
-                gap: 7px;
+                gap: 6px;
             }
             .mem-card {
-                height: 86px;
-                font-size: 14px;
+                height: 76px;
+                font-size: 12px;
             }
             .mobile-controls {
                 display: flex;
@@ -906,6 +915,13 @@
                         <path d="M 555 268 C 540 350, 290 385, 250 475 C 210 565, 580 610, 790 675 L 1060 675 C 830 595, 430 555, 465 470 C 500 385, 650 355, 645 268 Z"
                               fill="#e7e5e4" stroke="#292524" stroke-width="3.5"/>
 
+                        <!-- Wbita flaga Polski na patio przy wejściu Polskiego -->
+                        <g stroke="#292524" stroke-width="3" stroke-linejoin="round">
+                            <line x1="408" y1="365" x2="408" y2="452" stroke="#78350f" stroke-width="5"/>
+                            <rect x="408" y="366" width="42" height="14" fill="#ffffff"/>
+                            <rect x="408" y="380" width="42" height="14" fill="#dc2626"/>
+                        </g>
+
                         <g stroke="#292524" stroke-width="3.5" stroke-linejoin="round">
                             <polygon points="860,335 1045,335 1075,410 835,410" fill="#fde68a"/>
                             <rect x="856" y="325" width="194" height="14" rx="4" fill="#2563eb"/>
@@ -932,6 +948,10 @@
                     </div>
 
                     <button class="portal-trigger portal-english" onclick="openSubjectHub('english')">ANGIELSKI</button>
+                    <button class="portal-trigger portal-polish" onclick="openSubjectHub('polish')">
+                        <span>🇵🇱</span>
+                        <span>POLSKI</span>
+                    </button>
                     <button class="portal-trigger portal-nature" onclick="openSubjectHub('nature')">PRZYRODA</button>
                     <button class="portal-trigger portal-history" onclick="openSubjectHub('history')">HISTORIA</button>
                     <button class="portal-trigger portal-math" onclick="openSubjectHub('math')">MATEMATYKA</button>
@@ -965,26 +985,26 @@
     </div>
 
     <!-- =========================================================
-         EKRAN 3A: ANGIELSKI – MEMORY (10 PAR = 20 KART)
+         EKRAN 3A: ANGIELSKI – MEMORY
          ========================================================= -->
     <div id="englishMemoryScreen" class="screen">
         <div class="top-bar">
-            <button class="back-btn" onclick="openSubjectHub('english', 'unit2')">← UNIT 2</button>
-            <h1 class="game-title">UNIT 2 – Memory</h1>
+            <button id="memoryBackBtn" class="back-btn" onclick="openSubjectHub('english', 'unit2')">← UNIT 2</button>
+            <h1 id="memoryTitle" class="game-title">UNIT 2 – Memory</h1>
             <button class="back-btn" onclick="openScreen('landing')">Patio</button>
         </div>
 
         <div id="memoryHud">
             <span id="memPairsBadge" style="color: #93c5fd;">Pary: 0 / 10</span>
-            <span style="color: #fbbf24;">Angielski • UNIT 2</span>
+            <span id="memUnitBadge" style="color: #fbbf24;">Angielski • UNIT 2</span>
             <span id="memMovesBadge" style="color: #e2e8f0;">Ruchy: 0</span>
         </div>
 
         <div id="memoryArena">
             <div class="memory-side">
                 <div id="memoryReactionBox" class="rejka-reaction-box"></div>
-                <div id="memorySpeech">Dopasuj 10 par słówek EN ↔ PL!</div>
-                <button class="memory-reset-btn" onclick="initMemoryGame()">Losuj 10 słówek</button>
+                <div id="memorySpeech">Dopasuj pary słówek EN ↔ PL!</div>
+                <button class="memory-reset-btn" onclick="initMemoryGame()">Losuj słówka</button>
             </div>
             <div id="memoryGrid"></div>
         </div>
@@ -1061,7 +1081,6 @@
                           fill="#ddd6fe" stroke="#0f172a" stroke-width="3"/>
                 </svg>
 
-                <!-- 6 pustych kafelków na mapie -->
                 <div class="region-drop-slot" data-slot="pomorze" style="left: 34%; top: 17%;"></div>
                 <div class="region-drop-slot" data-slot="warmia_mazury" style="left: 69%; top: 20%;"></div>
                 <div class="region-drop-slot" data-slot="wielkopolska" style="left: 27%; top: 38%;"></div>
@@ -1236,7 +1255,7 @@
         }
 
         // =========================================================
-        // KONTENT UNIT 2 (ŁATWE PODMIENIANIE SŁÓWEK I ZDAŃ)
+        // KONTENT ANGIELSKIEGO: UNIT 2 I UNIT 3
         // =========================================================
         const unit2Vocabulary = [
             { en: "cat", pl: "kot" },
@@ -1251,6 +1270,21 @@
             { en: "spider", pl: "pająk" },
             { en: "parrot", pl: "papuga" },
             { en: "snake", pl: "wąż" }
+        ];
+
+        const unit3Vocabulary = [
+            { en: "headache", pl: "ból głowy" },
+            { en: "flu", pl: "grypa" },
+            { en: "stomach ache", pl: "ból brzucha" },
+            { en: "temperature", pl: "temperatura" },
+            { en: "earache", pl: "ból ucha" },
+            { en: "cut", pl: "skaleczenie" },
+            { en: "cold", pl: "przeziębienie" },
+            { en: "broken leg", pl: "złamana noga" },
+            { en: "cough", pl: "kaszel" },
+            { en: "feel dizzy", pl: "zawroty głowy" },
+            { en: "sore throat", pl: "ból gardła" },
+            { en: "feel sick", pl: "źle się czuć" }
         ];
 
         const unit2FillTasks = [
@@ -1275,7 +1309,7 @@
             english: {
                 title: "ANGIELSKI",
                 heading: "Dział: Angielski",
-                description: "Wybierz UNIT, aby zobaczyć dostępne ćwiczenia (Memory i Uzupełnianie).",
+                description: "Wybierz UNIT, aby zobaczyć dostępne ćwiczenia.",
                 topics: [
                     {
                         id: "unit2",
@@ -1287,7 +1321,7 @@
                                 title: "Memory",
                                 desc: "Losuje 10 słówek (20 kart) – łączysz pary EN ↔ PL.",
                                 btnLabel: "Uruchom Memory",
-                                action: () => openMemoryGame()
+                                action: () => openMemoryGame("unit2")
                             },
                             {
                                 title: "Uzupełnianie",
@@ -1299,9 +1333,35 @@
                     },
                     {
                         id: "unit3",
-                        title: "Kolejny UNIT (wkrótce)",
-                        desc: "Miejsce na kolejne Unity, które dopiszesz w przyszłości.",
-                        btnLabel: "Wkrótce",
+                        title: "UNIT 3",
+                        desc: "Kliknij, aby otworzyć Memory na 12 słówek (zdrowie i dolegliwości).",
+                        btnLabel: "Wybierz UNIT 3",
+                        subActivities: [
+                            {
+                                title: "Memory (12 słówek)",
+                                desc: "12 par słówek EN ↔ PL (24 karty) – dolegliwości i samopoczucie.",
+                                btnLabel: "Uruchom Memory",
+                                action: () => openMemoryGame("unit3")
+                            }
+                        ]
+                    }
+                ]
+            },
+            polish: {
+                title: "POLSKI",
+                heading: "Dział: Język polski",
+                description: "Wybierz lekturę lub kolejny temat, który pojawi się wkrótce.",
+                topics: [
+                    {
+                        title: "Magiczne drzewo i czerwone krzesło",
+                        desc: "Lektura – miejsce na zadania, pytania i ćwiczenia z treści książki.",
+                        btnLabel: "W przygotowaniu",
+                        action: null
+                    },
+                    {
+                        title: "Kolejne w trakcie",
+                        desc: "Miejsce na następny temat z języka polskiego.",
+                        btnLabel: "W trakcie",
                         action: null
                     }
                 ]
@@ -1468,9 +1528,9 @@
             openScreen("hub");
         }
 
-        function openMemoryGame() {
+        function openMemoryGame(unitKey = "unit2") {
             openScreen("englishMemory");
-            initMemoryGame();
+            initMemoryGame(unitKey);
         }
 
         function openFillGame() {
@@ -1498,9 +1558,9 @@
         }
 
         // =========================================================
-        // ANGIELSKI – MEMORY (LOSOWANIE 10 SŁÓWEK = 20 KART)
+        // ANGIELSKI – MEMORY (UNIT 2: 10 PAR | UNIT 3: 12 PAR)
         // =========================================================
-        const PAIRS_PER_MEMORY_GAME = 10;
+        let currentMemoryUnit = "unit2";
         let memoryCards = [];
         let flippedCards = [];
         let matchedPairs = 0;
@@ -1520,11 +1580,18 @@
             document.getElementById("memMovesBadge").innerText = `Ruchy: ${memoryMoves}`;
         }
 
-        function initMemoryGame() {
-            const chosenPairs = shuffleArray(unit2Vocabulary).slice(
-                0,
-                Math.min(PAIRS_PER_MEMORY_GAME, unit2Vocabulary.length)
-            );
+        function initMemoryGame(unitKey = currentMemoryUnit) {
+            currentMemoryUnit = unitKey;
+            const isUnit3 = unitKey === "unit3";
+            const sourcePool = isUnit3 ? unit3Vocabulary : unit2Vocabulary;
+            const pairCount = isUnit3 ? 12 : 10;
+            const unitLabel = isUnit3 ? "UNIT 3" : "UNIT 2";
+
+            document.getElementById("memoryBackBtn").innerText = `← ${unitLabel}`;
+            document.getElementById("memoryTitle").innerText = `${unitLabel} – Memory`;
+            document.getElementById("memUnitBadge").innerText = `Angielski • ${unitLabel}`;
+
+            const chosenPairs = shuffleArray(sourcePool).slice(0, Math.min(pairCount, sourcePool.length));
 
             const deck = [];
             chosenPairs.forEach((pair, idx) => {
@@ -1540,7 +1607,7 @@
 
             renderRejkaReaction("memoryReactionBox", "idle");
             document.getElementById("memorySpeech").innerText =
-                `Wylosowano ${chosenPairs.length} par! Łącz EN ↔ PL.`;
+                `${unitLabel}: dopasuj ${chosenPairs.length} par EN ↔ PL!`;
             updateMemoryHUD();
             renderMemoryGrid();
         }
@@ -1565,7 +1632,7 @@
                         <span>${card.text}</span>
                     `;
                 } else {
-                    btn.innerHTML = `<span style="font-size: 26px;">🐾</span>`;
+                    btn.innerHTML = `<span style="font-size: 24px;">🐾</span>`;
                 }
 
                 btn.onclick = () => handleMemoryCardClick(index);
