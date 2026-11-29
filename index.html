@@ -1016,8 +1016,7 @@
                     </svg>
                 </div>
 
-                <div class="patio-ui-layer">
-                    <div class="polish-flag-pole" aria-hidden="true">
+            <div class="polish-flag-pole" aria-hidden="true">
                         <img
                             src="grafika/flaga_polski.png"
                             alt=""
@@ -1025,6 +1024,11 @@
                             onerror="if (this.dataset.exts) { const list = this.dataset.exts.split(','); this.src = list.shift(); this.dataset.exts = list.join(','); } else { this.style.display='none'; }"
                         >
                     </div>
+                    <button class="portal-trigger portal-english" onclick="openSubjectHub('english')">ANGIELSKI</button>
+                    <button class="portal-trigger portal-polish" onclick="openSubjectHub('polish')">POLSKI</button>
+                    <button class="portal-trigger portal-nature" onclick="openSubjectHub('nature')">PRZYRODA</button>
+                    <button class="portal-trigger portal-history" onclick="openSubjectHub('history')">HISTORIA</button>
+                    <button class="portal-trigger portal-math" onclick="openSubjectHub('math')">MATEMATYKA</button>
 
                     <button class="portal-trigger portal-english" onclick="openSubjectHub('english')">ANGIELSKI</button>
                     <div class="polish-flag-pole" aria-hidden="true">
@@ -1284,149 +1288,7 @@
             <div id="polishQuizFeedback" class="fill-feedback"></div>
         </div>
     </div>
-    // =========================================================
-        // MODUŁ POLSKI: MAGICZNE DRZEWO I CZERWONE KRZESŁO (5 PYTAŃ)
-        // =========================================================
-        const magicChairQuizQuestions = [
-            {
-                question: "Placeholder pytania 1 – wpisz treść pytania z lektury.",
-                options: [
-                    "Odpowiedź A (placeholder 1)",
-                    "Odpowiedź B (placeholder 1)",
-                    "Odpowiedź C (placeholder 1)",
-                    "Odpowiedź D (placeholder 1)"
-                ],
-                correctIndex: 0,
-                hint: "Placeholder podpowiedzi 1 (opcjonalnie)."
-            },
-            {
-                question: "Placeholder pytania 2 – wpisz treść pytania z lektury.",
-                options: [
-                    "Odpowiedź A (placeholder 2)",
-                    "Odpowiedź B (placeholder 2)",
-                    "Odpowiedź C (placeholder 2)",
-                    "Odpowiedź D (placeholder 2)"
-                ],
-                correctIndex: 1,
-                hint: "Placeholder podpowiedzi 2 (opcjonalnie)."
-            },
-            {
-                question: "Placeholder pytania 3 – wpisz treść pytania z lektury.",
-                options: [
-                    "Odpowiedź A (placeholder 3)",
-                    "Odpowiedź B (placeholder 3)",
-                    "Odpowiedź C (placeholder 3)",
-                    "Odpowiedź D (placeholder 3)"
-                ],
-                correctIndex: 2,
-                hint: "Placeholder podpowiedzi 3 (opcjonalnie)."
-            },
-            {
-                question: "Placeholder pytania 4 – wpisz treść pytania z lektury.",
-                options: [
-                    "Odpowiedź A (placeholder 4)",
-                    "Odpowiedź B (placeholder 4)",
-                    "Odpowiedź C (placeholder 4)",
-                    "Odpowiedź D (placeholder 4)"
-                ],
-                correctIndex: 3,
-                hint: "Placeholder podpowiedzi 4 (opcjonalnie)."
-            },
-            {
-                question: "Placeholder pytania 5 – wpisz treść pytania z lektury.",
-                options: [
-                    "Odpowiedź A (placeholder 5)",
-                    "Odpowiedź B (placeholder 5)",
-                    "Odpowiedź C (placeholder 5)",
-                    "Odpowiedź D (placeholder 5)"
-                ],
-                correctIndex: 0,
-                hint: "Placeholder podpowiedzi 5 (opcjonalnie)."
-            }
-        ];
-
-        let polishQuizIndex = 0;
-        let polishQuizScore = 0;
-        let polishQuizAnswered = false;
-
-        function openPolishChairQuiz() {
-            openScreen("polishChairQuiz");
-            initPolishChairQuiz();
-        }
-
-        function initPolishChairQuiz() {
-            polishQuizIndex = 0;
-            polishQuizScore = 0;
-            renderRejkaReaction("polishQuizReactionBox", "idle");
-            renderPolishQuizQuestion();
-        }
-
-        function renderPolishQuizQuestion() {
-            polishQuizAnswered = false;
-            const current = magicChairQuizQuestions[polishQuizIndex];
-            const total = magicChairQuizQuestions.length;
-
-            renderRejkaReaction("polishQuizReactionBox", "idle");
-            document.getElementById("polishQuizProgress").innerText = `Pytanie: ${polishQuizIndex + 1} / ${total}`;
-            document.getElementById("polishQuizScore").innerText = `Poprawne: ${polishQuizScore}`;
-            document.getElementById("polishQuizQuestion").innerText = current.question;
-            document.getElementById("polishQuizHint").innerText = current.hint || "Wybierz jedną z 4 odpowiedzi.";
-
-            const fb = document.getElementById("polishQuizFeedback");
-            fb.innerText = "";
-            fb.style.color = "#f5f5f4";
-
-            const letters = ["A", "B", "C", "D"];
-            const container = document.getElementById("polishQuizOptions");
-            container.innerHTML = "";
-
-            current.options.forEach((optText, idx) => {
-                const btn = document.createElement("button");
-                btn.className = "polish-option-btn";
-                btn.innerText = `${letters[idx]}. ${optText}`;
-                btn.onclick = () => selectPolishQuizOption(idx, btn);
-                container.appendChild(btn);
-            });
-        }
-
-        function selectPolishQuizOption(chosenIdx, clickedBtn) {
-            if (polishQuizAnswered) return;
-            polishQuizAnswered = true;
-
-            const current = magicChairQuizQuestions[polishQuizIndex];
-            const allBtns = document.querySelectorAll("#polishQuizOptions .polish-option-btn");
-            const fb = document.getElementById("polishQuizFeedback");
-
-            allBtns.forEach((btn, idx) => {
-                if (idx === current.correctIndex) {
-                    btn.classList.add("correct-opt");
-                }
-            });
-
-            if (chosenIdx === current.correctIndex) {
-                polishQuizScore++;
-                document.getElementById("polishQuizScore").innerText = `Poprawne: ${polishQuizScore}`;
-                triggerRejkaReaction("polishQuizReactionBox", true, 1800);
-                fb.innerText = "Brawo! Dobra odpowiedź!";
-                fb.style.color = "#4ade80";
-            } else {
-                clickedBtn.classList.add("wrong-opt");
-                triggerRejkaReaction("polishQuizReactionBox", false, 1800);
-                fb.innerText = "Nie tym razem — zaznaczono poprawną odpowiedź na zielono.";
-                fb.style.color = "#fca5a5";
-            }
-        }
-
-        function nextPolishQuizQuestion() {
-            if (polishQuizIndex + 1 < magicChairQuizQuestions.length) {
-                polishQuizIndex++;
-                renderPolishQuizQuestion();
-            } else {
-                const fb = document.getElementById("polishQuizFeedback");
-                fb.innerText = `Koniec quizu! Wynik: ${polishQuizScore} / ${magicChairQuizQuestions.length}.`;
-                fb.style.color = "#93c5fd";
-            }
-        }
+    
     <script>
         const BASE_W = 1200;
         const BASE_H = 675;
@@ -3003,6 +2865,149 @@
 
         updateStagesScale();
         gameLoop();
+        // =========================================================
+        // MODUŁ POLSKI: MAGICZNE DRZEWO I CZERWONE KRZESŁO (5 PYTAŃ)
+        // =========================================================
+        const magicChairQuizQuestions = [
+            {
+                question: "Placeholder pytania 1 – wpisz treść pytania z lektury.",
+                options: [
+                    "Odpowiedź A (placeholder 1)",
+                    "Odpowiedź B (placeholder 1)",
+                    "Odpowiedź C (placeholder 1)",
+                    "Odpowiedź D (placeholder 1)"
+                ],
+                correctIndex: 0,
+                hint: "Placeholder podpowiedzi 1 (opcjonalnie)."
+            },
+            {
+                question: "Placeholder pytania 2 – wpisz treść pytania z lektury.",
+                options: [
+                    "Odpowiedź A (placeholder 2)",
+                    "Odpowiedź B (placeholder 2)",
+                    "Odpowiedź C (placeholder 2)",
+                    "Odpowiedź D (placeholder 2)"
+                ],
+                correctIndex: 1,
+                hint: "Placeholder podpowiedzi 2 (opcjonalnie)."
+            },
+            {
+                question: "Placeholder pytania 3 – wpisz treść pytania z lektury.",
+                options: [
+                    "Odpowiedź A (placeholder 3)",
+                    "Odpowiedź B (placeholder 3)",
+                    "Odpowiedź C (placeholder 3)",
+                    "Odpowiedź D (placeholder 3)"
+                ],
+                correctIndex: 2,
+                hint: "Placeholder podpowiedzi 3 (opcjonalnie)."
+            },
+            {
+                question: "Placeholder pytania 4 – wpisz treść pytania z lektury.",
+                options: [
+                    "Odpowiedź A (placeholder 4)",
+                    "Odpowiedź B (placeholder 4)",
+                    "Odpowiedź C (placeholder 4)",
+                    "Odpowiedź D (placeholder 4)"
+                ],
+                correctIndex: 3,
+                hint: "Placeholder podpowiedzi 4 (opcjonalnie)."
+            },
+            {
+                question: "Placeholder pytania 5 – wpisz treść pytania z lektury.",
+                options: [
+                    "Odpowiedź A (placeholder 5)",
+                    "Odpowiedź B (placeholder 5)",
+                    "Odpowiedź C (placeholder 5)",
+                    "Odpowiedź D (placeholder 5)"
+                ],
+                correctIndex: 0,
+                hint: "Placeholder podpowiedzi 5 (opcjonalnie)."
+            }
+        ];
+
+        let polishQuizIndex = 0;
+        let polishQuizScore = 0;
+        let polishQuizAnswered = false;
+
+        function openPolishChairQuiz() {
+            openScreen("polishChairQuiz");
+            initPolishChairQuiz();
+        }
+
+        function initPolishChairQuiz() {
+            polishQuizIndex = 0;
+            polishQuizScore = 0;
+            renderRejkaReaction("polishQuizReactionBox", "idle");
+            renderPolishQuizQuestion();
+        }
+
+        function renderPolishQuizQuestion() {
+            polishQuizAnswered = false;
+            const current = magicChairQuizQuestions[polishQuizIndex];
+            const total = magicChairQuizQuestions.length;
+
+            renderRejkaReaction("polishQuizReactionBox", "idle");
+            document.getElementById("polishQuizProgress").innerText = `Pytanie: ${polishQuizIndex + 1} / ${total}`;
+            document.getElementById("polishQuizScore").innerText = `Poprawne: ${polishQuizScore}`;
+            document.getElementById("polishQuizQuestion").innerText = current.question;
+            document.getElementById("polishQuizHint").innerText = current.hint || "Wybierz jedną z 4 odpowiedzi.";
+
+            const fb = document.getElementById("polishQuizFeedback");
+            fb.innerText = "";
+            fb.style.color = "#f5f5f4";
+
+            const letters = ["A", "B", "C", "D"];
+            const container = document.getElementById("polishQuizOptions");
+            container.innerHTML = "";
+
+            current.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "polish-option-btn";
+                btn.innerText = `${letters[idx]}. ${optText}`;
+                btn.onclick = () => selectPolishQuizOption(idx, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectPolishQuizOption(chosenIdx, clickedBtn) {
+            if (polishQuizAnswered) return;
+            polishQuizAnswered = true;
+
+            const current = magicChairQuizQuestions[polishQuizIndex];
+            const allBtns = document.querySelectorAll("#polishQuizOptions .polish-option-btn");
+            const fb = document.getElementById("polishQuizFeedback");
+
+            allBtns.forEach((btn, idx) => {
+                if (idx === current.correctIndex) {
+                    btn.classList.add("correct-opt");
+                }
+            });
+
+            if (chosenIdx === current.correctIndex) {
+                polishQuizScore++;
+                document.getElementById("polishQuizScore").innerText = `Poprawne: ${polishQuizScore}`;
+                triggerRejkaReaction("polishQuizReactionBox", true, 1800);
+                fb.innerText = "Brawo! Dobra odpowiedź!";
+                fb.style.color = "#4ade80";
+            } else {
+                clickedBtn.classList.add("wrong-opt");
+                triggerRejkaReaction("polishQuizReactionBox", false, 1800);
+                fb.innerText = "Nie tym razem — zaznaczono poprawną odpowiedź na zielono.";
+                fb.style.color = "#fca5a5";
+            }
+        }
+
+        function nextPolishQuizQuestion() {
+            if (polishQuizIndex + 1 < magicChairQuizQuestions.length) {
+                polishQuizIndex++;
+                renderPolishQuizQuestion();
+            } else {
+                const fb = document.getElementById("polishQuizFeedback");
+                fb.innerText = `Koniec quizu! Wynik: ${polishQuizScore} / ${magicChairQuizQuestions.length}.`;
+                fb.style.color = "#93c5fd";
+            }
+        }
     </script>
 </body>
 </html>
