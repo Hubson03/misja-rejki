@@ -188,12 +188,20 @@
             z-index: 1;
             pointer-events: none;
         }
+       .polish-flag-pole {
+            position: absolute;
+            left: 56%;
+            top: 66%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            pointer-events: none;
+        }
         .polish-flag-pole img {
-            width: 52px;
-            height: 68px;
+            width: 96px;
+            height: 124px;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 3px 0 rgba(41, 37, 36, 0.85));
+            filter: drop-shadow(0 4px 0 rgba(41, 37, 36, 0.85));
         }
 
         /* --- WSPÓLNY PASEK GÓRNY --- */
@@ -951,15 +959,13 @@
                 </div>
 
                 <div class="patio-ui-layer">
-                    <div class="patio-top-banner">
-                        <div class="patio-title-box">
-                            <h1>Misja Rejki – Nasze Patio</h1>
-                            <p>Dotknij wybranego wejścia, aby otworzyć dział.</p>
-                        </div>
-                        <div class="rejka-pill">
-                            <img src="grafika/reja.png" alt="Rejka" onerror="this.style.display='none'">
-                            <span>Hau! Ruszamy z patio!</span>
-                        </div>
+                    <div class="polish-flag-pole" aria-hidden="true">
+                        <img
+                            src="grafika/flaga_polski.png"
+                            alt=""
+                            data-exts="grafika/flaga_polski.jpg,grafika/flaga_polski.jpeg,grafika/flaga_polski.webp"
+                            onerror="if (this.dataset.exts) { const list = this.dataset.exts.split(','); this.src = list.shift(); this.dataset.exts = list.join(','); } else { this.style.display='none'; }"
+                        >
                     </div>
 
                     <button class="portal-trigger portal-english" onclick="openSubjectHub('english')">ANGIELSKI</button>
